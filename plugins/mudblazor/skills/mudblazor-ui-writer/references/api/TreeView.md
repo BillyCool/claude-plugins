@@ -16,6 +16,10 @@ An extensively customizable tree view component for displaying hierarchical data
 | `AutoExpand` | `bool` | `false` | Automatically expands items to show selected children. Defaults to `false`. |
 | `Hover` | `bool` | `false` | Shows an effect when items are hovered over. Defaults to `false`. |
 | `Dense` | `bool` | `false` | Uses compact vertical padding. Defaults to `false`. |
+| `Virtualize` | `bool` | `false` | Renders only visible items instead of all items. Defaults to `false`. Only works when `Height` or `MaxHeight` is set, and `Items` and `ItemTemplate` are used. This feature can improve performance for large data sets. The item template must bind `Expanded` and `Selected` to the backing item, and child items must come from `Children`. Items which are not rendered follow `Expandable`, so bind `CanExpand` to it when customizing expansion permissions. All virtualized rows have the same fixed height, controlled by `ItemSize`. Labels are truncated, and custom content must fit within the configured height for accurate scrolling. |
+| `OverscanCount` | `int` | `3` | The number of additional items rendered outside the visible region when `Virtualize` is `true`. Defaults to `3`. This value can reduce the amount of rendering during scrolling, but higher values can affect performance. |
+| `ItemSize` | `float` | `0`, which uses `40`, or `26` when `Dense` is `true` | The height of each item, in pixels, when `Virtualize` is `true`. Defaults to `0`, which uses `40`, or `26` when `Dense` is `true`. Sets both the rendered row height and the virtualizer's item size. Custom content must fit within this height; increase it for taller content. |
+| `MaxItemCount` | `int` | `int.MaxValue` | The maximum number of items rendered when `Virtualize` is `true`. Defaults to `MaxValue`. Only applies on .NET 9 and later. |
 | `Height` | `string?` | `null` | Sets a fixed height. Defaults to `null`. Can be a CSS value such as `500px` or `30%`. When set, items can be scrolled vertically. Otherwise, the height will grow automatically. |
 | `MaxHeight` | `string?` | `null` | Sets a maximum height. Defaults to `null`. Can be a CSS value such as `500px` or `30%`. When set, items can be scrolled vertically. Otherwise, the height will grow automatically. |
 | `Width` | `string?` | `null` | Sets a fixed width. Defaults to `null`. Can be a CSS value such as `500px` or `30%`. |
@@ -30,7 +34,7 @@ An extensively customizable tree view component for displaying hierarchical data
 | `ChildContent` | `RenderFragment?` | – | The content within this component. Applies when `ItemTemplate` and `Items` are both not set. |
 | `ItemTemplate` | `RenderFragment<ITreeItemData<T>>?` | – | The template for rendering each item. |
 | `Comparer` | `IEqualityComparer<T?>` | `EqualityComparer<T?>.Default` | The comparer used to check if two items are equal. |
-| `ServerData` | `Func<T?, Task<IReadOnlyCollection<TreeItemData<T>>>>?` | – | The function for asynchronously loading items. When set, the function will be called to load the children of a parent item. When the parent node is `null`, top-level items should be returned. |
+| `ServerData` | `Func<T?, Task<IReadOnlyCollection<TreeItemData<T>>>>?` | – | The function for asynchronously loading items. When set, the function will be called to load the children of a parent item. When the parent node is `null`, top-level items should be returned. When items come from `Items` and `ItemTemplate`, the loaded children are also written to the parent's `Children`. |
 | `ReadOnly` | `bool` | `false` | Prevents selections from being changed. Defaults to `false`. When `true`, selections cannot be changed, but the current selections will continue to be displayed. |
 | `CheckedIcon` | `string` | `Icons.Material.Filled.CheckBox` | The icon displayed for checked items. Defaults to `CheckBox`. |
 | `UncheckedIcon` | `string` | `Icons.Material.Filled.CheckBoxOutlineBlank` | The icon displayed for unchecked items. Defaults to `CheckBoxOutlineBlank`. |
@@ -51,10 +55,10 @@ An expandable branch of a `MudTreeView{T}`.
 | `EndText` | `string?` | – | The text at the end of the item. Ignored if `BodyContent` is set. |
 | `EndTextTypo` | `Typo` | `Typo.body1` | The size of the end text. Defaults to `body1`. |
 | `EndTextClass` | `string?` | `null` | The CSS classes applied to the `EndText` parameter. Defaults to `null`. Multiple values must be separated by spaces. |
-| `Visible` | `bool` | `true` | Whether this item and its children are displayed. Defaults to `true`. |
+| `Visible` | `bool` | `true` | Whether this item and its children are displayed. Defaults to `true`. Ignored for a row of a virtualized tree, which reads `Visible` from the backing data instead. |
 | `Disabled` | `bool` | `false` | Prevents the user from interacting with this item. Defaults to `false`. |
 | `ReadOnly` | `bool` | `false` | Prevents this item from being selected. Defaults to `false`. |
-| `CanExpand` | `bool` | `true` | Allows this item to expand to display children. Defaults to `true`. A value of `false` is typically used for lazy-loaded items via `ServerData`. |
+| `CanExpand` | `bool` | `true` | Allows this item to expand to display children. Defaults to `true`. A value of `false` is typically used for lazy-loaded items via `ServerData`. In virtualized trees, items which are not rendered follow the backing item's `Expandable`, so bind this parameter to it to keep both in agreement. A rendered item can only be expanded from its own row when both allow it, and a disagreement is logged as a warning. Tree-wide expansion through `ExpandAllAsync` and `AutoExpand` follows `Expandable`. Filtering preserves standard TreeView behavior and expands visible/matching paths. |
 | `ChildContent` | `RenderFragment?` | – | The child items within this item. Must be one or more `MudTreeViewItem{T}` components. Only applies when `Content` is not set. |
 | `Content` | `RenderFragment?` | – | The custom content within this item. When set, completely controls the rendering of child items. For `MudTreeViewItem{T}` children, use `Items` or `ChildContent`. |
 | `BodyContent` | `RenderFragment<MudTreeViewItem<T>>?` | – | The custom content for the text, end text, and end icon. When set, the `Text`, `EndText`, and `EndIcon` properties are ignored. |
@@ -72,7 +76,7 @@ An expandable branch of a `MudTreeView{T}`.
 | `ExpandButtonIconColor` | `Color` | `Color.Default` | The color of the expand/collapse button. Defaults to `Default`. |
 | `LoadingIcon` | `string` | `Icons.Material.Filled.Loop` | The icon shown while this item is loading. Defaults to `Loop`. |
 | `LoadingIconColor` | `Color` | `Color.Default` | The color of the loading icon. Defaults to `Default`. |
-| `SelectedChanged` | `EventCallback<bool>` | – | Occurs when `Selected` has changed. |
+| `SelectedChanged` | `EventCallback<bool>` | – | Occurs when `Selected` has changed. In a virtualized tree only rendered rows raise this event, so use `SelectedValuesChanged` for the complete selection. |
 | `OnClick` | `EventCallback<MouseEventArgs>` | – | Occurs when this item has been clicked. |
 | `OnDoubleClick` | `EventCallback<MouseEventArgs>` | – | Occurs when this item has been double-clicked. |
 

@@ -13,6 +13,7 @@ Navigation drawers, or sidebars, dock to the side of the page to hold navigation
 | `Anchor` | `Anchor` | `Anchor.Start` | The edge of the container that the drawer will appear. Defaults to `Start`. |
 | `Color` | `Color` | `Color.Default` | The color of the drawer. Defaults to `Default`. |
 | `Variant` | `DrawerVariant` | `DrawerVariant.Responsive` | The display variant of this drawer. Defaults to `Responsive`. |
+| `OnBreakpointChanged` | `EventCallback<Breakpoint>` | – | Occurs when the current browser breakpoint observed by this drawer has changed. |
 | `ChildContent` | `RenderFragment?` | – | The content within this drawer. |
 | `Overlay` | `bool` | `true` | For responsive and temporary drawers, darkens the screen with an overlay when displaying this drawer. Defaults to `true`. Applies when `Variant` is `Responsive` or `Temporary`. Mini drawers also display the overlay while they behave like `Temporary` below their `Breakpoint`. |
 | `OverlayAutoClose` | `bool` | `true` | Automatically closes the drawer when clicking on the overlay. If the `Variant` is set to `Temporary`, an overlay will be displayed. When this property is `true`, clicking on the overlay will close it automatically. When this property is `false`, the overlay will not close automatically. Defaults to `true`. |

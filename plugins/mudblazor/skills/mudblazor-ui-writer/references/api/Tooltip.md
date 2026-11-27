@@ -18,7 +18,7 @@ Displays additional context when users hover over or focus on an element.
 | `RootStyle` | `string?` | `null` | Any CSS styles applied to the tooltip. Defaults to `null`. |
 | `RootClass` | `string?` | `null` | Any CSS classes applied to the tooltip. Defaults to `null`. |
 | `ShowOnHover` | `bool` | `true` | Shows this tooltip when hovering over its content. Defaults to `true`. |
-| `ShowOnFocus` | `bool` | `true` | Shows this tooltip when its content is focused. Defaults to `true`. |
+| `ShowOnFocus` | `bool` | `true` | Shows this tooltip when its content receives keyboard focus. Defaults to `true`. Only keyboard focus opens this tooltip, such as focus moved with the Tab key. A click or tap, including on a text input, does not open it, and neither does focus that returns after a pointer action, such as switching back to the browser tab or closing a dialog. To show this tooltip from code, set `Visible` instead of focusing its content. |
 | `ShowOnClick` | `bool` | `false` | Shows this tooltip when its content is clicked. Defaults to `false`. |
 | `Visible` | `bool` | `false` | Shows this tooltip. Defaults to `false`. |
 | `VisibleChanged` | `EventCallback<bool>` | – | Occurs when `Visible` has changed. |

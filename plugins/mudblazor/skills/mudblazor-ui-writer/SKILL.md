@@ -7,14 +7,14 @@ description: >-
   breakpoints, colors, theming, typography, CSS utility classes, dialogs,
   snackbars, or data grids ("add a MudTable", "make this responsive", "why
   doesn't this MudSelect bind", "customize the theme"). Covers every component
-  and enum in MudBlazor v9.12.0.
+  and enum in MudBlazor v9.14.0.
 ---
 
 # MudBlazor UI writer
 
 Write correct, idiomatic MudBlazor (Blazor component library) UIs. This skill
 is a **fully offline copy of the MudBlazor docs**, extracted and verified from
-the actual v9.12.0 source code (see `references/version.md` for provenance) —
+the actual v9.14.0 source code (see `references/version.md` for provenance) —
 prefer it over memory, which may reflect older MudBlazor versions with
 different APIs.
 
@@ -25,7 +25,7 @@ component parameter, default, enum, utility class, and theme default is in
 ## How to find things
 
 1. **Which component?** → `references/components-index.md` — one line per
-   component (154 of them) with its folder. Then open
+   component (157 entries) with its folder. Then open
    `references/api/<Folder>.md` for the full parameter table (name, type,
    default, description).
 2. **Inherited parameters:** each API table lists only the class's *own*
@@ -105,7 +105,13 @@ component parameter, default, enum, utility class, and theme default is in
 - **MUD0012 (v9.12):** reading `MudStep.Title`/`SecondaryText`, or `MinDate`/`MaxDate`
   (and `MinDays`/`MaxDays` on `MudDateRangePicker`) through a component reference
   now raises MUD0012 — use `GetState(x => x.Prop)` instead. Setting them in markup is fine.
-- **Version honesty.** This skill documents v9.12.0. If the user's project pins
+- **v9.13–v9.14 behavior notes:** `MudCarousel.AutoCycle` defaults to `false`
+  (set `AutoCycle="true"` to auto-rotate); `MudTooltip.ShowOnFocus` opens on
+  keyboard focus only (not clicks or `FocusAsync()`); `MudDataGrid` with
+  `ServerData` and no pager preserves `ServerData` row order (sort in
+  `ServerData` via `OrderBySortDefinitions(state)`). `MudNavigationBar` /
+  `MudNavigationBarItem` were added in v9.14.0 (`api/NavigationBar.md`).
+- **Version honesty.** This skill documents v9.14.0. If the user's project pins
   an older major (check their `.csproj`), flag API differences rather than
   assuming — v7 renamed many members and halved spacing increments.
 

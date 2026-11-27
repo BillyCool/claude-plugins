@@ -35,6 +35,7 @@ A navigation link as part of a `MudNavMenu`.
 | `Disabled` | `bool` | – | Prevents the user from interacting with this link. |
 | `Ripple` | `bool` | `true` | Shows a ripple effect when the user clicks this link. Defaults to `true`. |
 | `Href` | `string?` | – | The URL to navigate to when this link is clicked. |
+| `RelativeToCurrentUri` | `bool` | `false` | Resolves a relative `Href` against the current page instead of the app's base path. Defaults to `false`. Available on .NET 11 and later. |
 | `ForceLoad` | `bool` | `false` | Performs a full page load during navigation. Defaults to `false`. When `true`, client-side routing is bypassed and the browser is forced to load the new page from the server. |
 | `ChildContent` | `RenderFragment?` | – | The content within this link. |
 | `OnClick` | `EventCallback<MouseEventArgs>` | – | Occurs when this link has been clicked. This event only occurs when the `Href` property has not been set. |

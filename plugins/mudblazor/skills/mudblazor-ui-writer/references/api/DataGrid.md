@@ -15,6 +15,8 @@ Base class for columns in a `MudDataGrid{T}` such as `PropertyColumn{T, TPropert
 | `GroupTemplate` | `RenderFragment<GroupDefinition<T>>?` | – | The template used to display this column's grouping. |
 | `AggregateTemplate` | `RenderFragment<IEnumerable<T>>?` | – | The template used to display this column's aggregate. |
 | `GroupBy` | `Func<T, object>?` | – | The function which groups values in this column. |
+| `Order` | `int?` | `null` | The display order of this column relative to other reorderable columns. Defaults to `null`. When unset, the declaration order is used. A column added after the first render is ranked directly after the column that preceded it when it entered, so a reset to `null` does not restore its markup position. A parameter-driven change to this value is applied when the grid next renders. Values past the last position keep their order relative to other explicit columns rather than exact positions. |
+| `OrderChanged` | `EventCallback<int?>` | – | Occurs when the `Order` property has changed. |
 | `GroupByOrder` | `int` | `0` | The order in which values are grouped when there are more than one group Defaults to 0. |
 | `GroupByOrderChanged` | `EventCallback<int>` | – | Occurs when the `GroupByOrder` property has changed. |
 | `GroupIndented` | `bool` | `true` | Indents the column `48px` beyond its parent when grouped. |
@@ -119,13 +121,15 @@ The header cell displayed at the top of a `MudDataGrid{T}` column, showing the t
 
 Adds an expand or collapse button to each `MudDataGrid{T}` row, revealing nested detail content when expanded.
 
+*This column remains pinned before reorderable columns and does not expose configurable order state.*
+
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `ClosedIcon` | `string?` | `ChevronRight` or `ChevronLeft` if RightToLeft` | The icon to display for the close button. Defaults to `ChevronRight` or `ChevronLeft` if RightToLeft. |
 | `OpenIcon` | `string?` | `ExpandMore` | The icon to display for the open button. Defaults to `ExpandMore`. |
 | `IconSize` | `Size` | `Size.Medium` | The size of the open and close icons. |
 | `ButtonDisabledFunc` | `Func<T, bool>` | `_ => false` | The function which determines whether buttons are disabled. |
-| `DragAndDropEnabled` | `bool?` | `false` | Allows this column to be reordered via drag-and-drop operations. Defaults to `null`. When set, this overrides the `DragDropColumnReordering` property. |
+| `DragAndDropEnabled` | `bool?` | `false` | Allows this column to be reordered via drag-and-drop operations. Defaults to `false`. When set, this overrides the `DragDropColumnReordering` property. |
 | `Hideable` | `bool?` | `null` | Allows this column to be hidden. Defaults to `null`. When set, this overrides the `Hideable` property. |
 | `Hidden` | `bool` | `false` | Hides this column. Defaults to `false`. |
 | `HiddenChanged` | `EventCallback<bool>` | – | Occurs when the `Hidden` property has changed. |
@@ -140,7 +144,7 @@ Adds an expand or collapse button to each `MudDataGrid{T}` row, revealing nested
 | `CellClassFunc` | `Func<T, string>?` | `null` | The function which calculates CSS classes for this column's value cells. Defaults to `null`. Separate multiple classes with spaces. |
 | `CellStyle` | `string?` | `null` | The CSS styles applied to this column's value cells. Defaults to `null`. |
 | `CellStyleFunc` | `Func<T, string>?` | `null` | The function which calculates CSS styles for this column's value cells. Defaults to `null`. |
-| `InitiallyExpandedFunc` | `Func<T, bool>?` | `a function that always returns `false` | The function which determines whether the row should be initially expanded. This function takes an item of type <typeparamref name="T"/> as input and returns a boolean indicating whether the row should be expanded. Requires item to override the Equals and GetHashCode methods. Defaults to a function that always returns `false`. |
+| `InitiallyExpandedFunc` | `Func<T, bool>?` | `null` | The function which determines whether the row should be initially expanded. This function takes an item of type <typeparamref name="T"/> as input and returns a boolean indicating whether the row should be expanded. Requires item to override the Equals and GetHashCode methods. Defaults to `null`. |
 | `HierarchyVisibilityToggled` | `EventCallback<DataGridHierarchyVisibilityToggledEventArgs<T>>` | – | Occurs when hierarchy visibility is toggled for an item in this column. |
 
 ## MudDataGrid<T> : MudComponentBase
@@ -159,10 +163,11 @@ Displays rows of data in a sortable, filterable grid with multiselection, pagina
 | `CellClick` | `EventCallback<DataGridCellClickEventArgs<T>>` | – | Occurs when a cell has been clicked. |
 | `CellContextMenuClick` | `EventCallback<DataGridCellClickEventArgs<T>>` | – | Occurs when a cell has been right-clicked. |
 | `StartedEditingItem` | `EventCallback<T>` | – | Occurs when edit mode begins for an item. Use this event to react when editing starts. For form field changes, use `FormFieldChanged`. For save and cancel notifications, use `CommittedItemChanges`, `CommittedItemChanged`, or `CanceledEditingItem`. |
-| `CanceledEditingItem` | `EventCallback<T>` | – | Occurs when editing of an item has been canceled. This event is raised instead of `CommittedItemChanges` and `CommittedItemChanged` when the edit operation is canceled. |
+| `CanceledEditingItem` | `EventCallback<T>` | – | Occurs when editing of an item has been canceled. This event is raised instead of `CommittedItemChanges` and `CommittedItemChanged` when the edit operation is canceled. In `Form` mode, closing the edit dialog by clicking outside it or pressing Escape also cancels the edit. |
 | `CommittedItemChanges` | `Func<T, Task<DataGridEditFormAction>>?` | – | Invoked when the user saves changes to an item, allowing validation, persistence, or other pre-commit work. In `Form`, this callback receives the edited copy before values are applied to the source item. Return `Close` to continue or `KeepOpen` to leave the form open for corrections. Use `CommittedItemChanged` to react after the source item has been updated. |
 | `CommittedItemChanged` | `EventCallback<T>` | – | Occurs after committed changes have been applied to the underlying item. Use this callback for post-commit logic. In `Form`, it runs after `CommittedItemChanges` completes and after values are copied to the source item. In `Cell`, it runs after `CommittedItemChanges` completes, with the already-updated item. |
 | `FormFieldChanged` | `EventCallback<FormFieldChangedEventArgs>` | – | Occurs when a field changes in the edit dialog. This event only occurs in `Form` and fires for individual field changes before save. |
+| `ColumnOrderChanged` | `EventCallback<DataGridColumnOrderChangedEventArgs<T>>` | – | Occurs when a column is successfully reordered by the user. This event is not raised when column order is restored through the `Order` parameter. |
 | `HierarchyVisibilityToggled` | `EventCallback<DataGridHierarchyVisibilityToggledEventArgs<T>>` | – | Occurs when hierarchy visibility toggled. |
 | `FilterChanged` | `EventCallback<IReadOnlyCollection<IFilterDefinition<T>>>` | – | Occurs when the active filters have changed. This callback receives the current active filters after the change is applied. |
 | `TableAttributes` | `Dictionary<string, object?>` | `[]` | Attributes for the HTML table element, such as `aria-label` and `aria-labelledby`. |
@@ -209,7 +214,7 @@ Displays rows of data in a sortable, filterable grid with multiselection, pagina
 | `MultiSelection` | `bool` | – | The function which calculates CSS styles for each row. The function passes the current item and row index as parameters. |
 | `SelectOnRowClick` | `bool` | `true` | Selects or deselects a row when it is clicked. Defaults to `true`. When `false`, rows are only selected through a `SelectColumn{T}` checkbox or in code. `RowClick` is raised either way, so a click can still be handled without changing `SelectedItem` or `SelectedItems`. |
 | `SelectionChangeable` | `bool` | `true` | Allows the selection to be changed by the user. Defaults to `true`. When `false`, `SelectedItem` and `SelectedItems` can still be set in code. |
-| `EditMode` | `DataGridEditMode?` | `Cell` | Controls how cell values are edited. Defaults to `Cell`. Only works when `ReadOnly` is `false`. |
+| `EditMode` | `DataGridEditMode?` | `null` | Controls how cell values are edited. Defaults to `null`. Only works when `ReadOnly` is `false`. |
 | `EditTrigger` | `DataGridEditTrigger?` | `DataGridEditTrigger.Manual` | The behavior which begins editing a cell when `EditMode` is `Form`. Defaults to `Manual`. |
 | `EditDialogOptions` | `DialogOptions?` | – | Any options applied to the edit dialog when `EditMode` is `Form`. |
 | `CloneStrategy` | `ICloneStrategy<T>` | `SystemTextJsonDeepCloneStrategy<T>.Instance` | The technique used to copy items for editing. During edit mode, a copy of the item is edited, in order to allow an edit to be canceled. This property controls how that copy is made. |

@@ -20,7 +20,7 @@ Base class for MudBlazor date pickers such as `MudDatePicker` and `MudDateRangeP
 | `ShowAdjacentMonthDays` | `bool` | `false` | Shows the days from the previous and next month when they appear in the current calendar grid. Defaults to `false`. |
 | `TitleDateFormat` | `string` | `"ddd, dd MMM"` | The format of the selected date in the title. Defaults to `ddd, dd MMM`. Supported date formats can be found here: <see href="https://learn.microsoft.com/dotnet/standard/base-types/standard-date-and-time-format-strings"/>. |
 | `AutoClose` | `bool` | `false` | Closes this picker when a value is selected. Defaults to `false`. |
-| `IsDateDisabledFunc` | `Func<DateTime, bool>` | `_ => false` | The function used to disable one or more dates. Defaults to `null`. When set, a date will be disabled if the function returns `true`. |
+| `IsDateDisabledFunc` | `Func<DateTime, bool>` | `_ => false` | The function used to disable one or more dates. Defaults to a function that always returns `false`. When set, a date will be disabled if the function returns `true`. |
 | `AdditionalDateClassesFunc` | `Func<DateTime, string>?` | – | The function which returns CSS classes for a date. Multiple classes must be separated by spaces. |
 | `PreviousIcon` | `string` | `Icons.Material.Filled.ChevronLeft` | The icon for the button that navigates to the previous month or year. Defaults to `ChevronLeft`. |
 | `NextIcon` | `string` | `Icons.Material.Filled.ChevronRight` | The icon for the button which navigates to the next month or year. Defaults to `ChevronRight`. |

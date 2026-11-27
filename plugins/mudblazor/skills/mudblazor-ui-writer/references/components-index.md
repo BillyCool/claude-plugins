@@ -62,6 +62,7 @@ Component → API reference file `references/api/<Folder>.md`.
 | `MudFabMenuItem` | Button | A floating action button shown as one of the selectable options within a `MudFabMenu`. |
 | `MudField` | Field | Displays custom content inside a form field with the same label, adornment, and border styling as a `MudTextField{T}`. |
 | `MudFileUpload<T>` | FileUpload | A form component that lets users upload one or more files. |
+| `MudFileWithFolderPath` | FileUpload | A file from a folder selection, paired with its path relative to the selected folder. |
 | `MudFlexBreak` | Grid | Forces a line break in a flexbox layout so the items that follow wrap onto a new line. |
 | `MudFocusTrap` | FocusTrap | Prevents the keyboard focus from cycling out of its child content. Typically used within dropdown selectors and modal dialogs. |
 | `MudForm` | Form | Collects and validates user input, monitoring and validating every input derived from MudFormComponent within it. |
@@ -92,6 +93,8 @@ Component → API reference file `references/api/<Folder>.md`.
 | `MudNavGroup` | NavMenu | A deeper level of navigation links as part of a `MudNavMenu`. |
 | `MudNavLink` | NavMenu | A navigation link as part of a `MudNavMenu`. |
 | `MudNavMenu` | NavMenu | A list of navigation links with support for groups. |
+| `MudNavigationBar` | NavigationBar | Represents a navigation bar component that allows for navigation between different sections of the application. |
+| `MudNavigationBarItem` | NavigationBar | Represents a navigation item within a navigation bar. |
 | `MudNumericField<T>` | NumericField | A field for numeric values from users. |
 | `MudOverlay` | Overlay | Renders a translucent layer over content, typically used for modals, popovers, progress bars, or blocking interactions. |
 | `MudPageContentNavigation` | PageContentNavigation | A drawer used to navigate sections on a page. |

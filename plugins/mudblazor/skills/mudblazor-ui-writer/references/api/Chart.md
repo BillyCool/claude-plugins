@@ -149,10 +149,10 @@ Renders the floating tooltip shown when hovering data points in MudBlazor's char
 | `Color` | `string` | `"darkgrey"` | The color of the tooltip. Defaults to `"darkgrey"`. |
 | `FontSize` | `string` | `"12px"` | The font size of the `Title` and `Subtitle`. Defaults to `"12px"`. |
 | `PaddingSize` | `int` | `5` | The padding size of the tooltip background in px. Defaults to `5`. |
-| `FontColor` | `string` | `"white"` | The color of the `Title` and `Subtitle`. Defaults to `"unset"`. |
+| `FontColor` | `string` | `"white"` | The color of the `Title` and `Subtitle`. Defaults to `"white"`. |
 | `StrokeWidth` | `int` | `1` | The width of the border. Defaults to `1`. |
-| `ShowTriangle` | `bool` | `true` | Whether to show the triangle pointing down. Defaults to `true`. |
-| `AnchorPositionX` | `ChartTooltipAnchorPositionX` | `ChartTooltipAnchorPositionX.Center` | How to align the tooltip in respect to the given x coordinates. Defaults to `ChartTooltipRelativePositionX.Center`. |
+| `ShowTriangle` | `bool` | `true` | Whether to show the triangle pointing at the anchor. Defaults to `true`. |
+| `AnchorPositionX` | `ChartTooltipAnchorPositionX` | `ChartTooltipAnchorPositionX.Center` | How to align the tooltip in respect to the given x coordinates. Defaults to `ChartTooltipAnchorPositionX.Center`. |
 
 ## Legend<T> : MudChartBase<T, IChartOptions>
 

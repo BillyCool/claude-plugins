@@ -2,17 +2,17 @@
 
 This skill's knowledge is confirmed against live MudBlazor source, not memory.
 
-- **MudBlazor version reflected:** v9.12.0 (released 2026-10-29)
-- **Last synced:** 2026-10-30 (incremental sync from v9.11.0)
+- **MudBlazor version reflected:** v9.14.0 (released 2026-11-16)
+- **Last synced:** 2026-11-27 (incremental sync from v9.12.0)
 - **Synced by:** `mudblazor-skill-maintainer` skill (extraction script:
   `../mudblazor-skill-maintainer/scripts/extract_api.py`)
-- **Source of truth:** https://github.com/MudBlazor/MudBlazor at tag `v9.12.0`
+- **Source of truth:** https://github.com/MudBlazor/MudBlazor at tag `v9.14.0`
 
 ## What was extracted mechanically (regenerate, don't hand-edit)
 
 | Files | Generated from |
 |---|---|
-| `api/*.md` (84 files) | `src/MudBlazor/Components/**/*.cs` + `Mud*.razor` (razor-only components) + `src/MudBlazor/Base/*.cs` — every `[Parameter]` property with type, default, XML doc summary/remarks, inheritance. 154 `Mud*` components, ~1,800 parameters (component count unchanged since v9.8.0; a handful of new parameters). |
+| `api/*.md` (85 files) | `src/MudBlazor/Components/**/*.cs` + `Mud*.razor` (razor-only components) + `src/MudBlazor/Base/*.cs` — every `[Parameter]` property with type, default, XML doc summary/remarks, inheritance. 157 `Mud*` entries (added `MudNavigationBar`, `MudNavigationBarItem`, and `MudFileWithFolderPath` helper type). |
 | `components-index.md` | class declarations + class-level XML docs |
 | `enums.md` | `src/MudBlazor/{Enums,Services,Utilities}/**` + enums found in Components — 87 enums with `[Description]` CSS names |
 
@@ -26,6 +26,42 @@ This skill's knowledge is confirmed against live MudBlazor source, not memory.
 | `layout-and-breakpoints.md` | `Styles/abstracts/_variables.scss` (breakpoint px), generated `api/{Layout,Grid,Container,Drawer,Hidden,Stack,BreakpointProvider}.md` |
 | `services.md` | `src/MudBlazor/Services/Dialog/{IDialogService,DialogOptions}.cs`, `Components/Snackbar/SnackbarService.cs`, `Services/Browser/IBrowserViewportService.cs`, `Services/MudGlobal.cs` |
 | `icons-and-colors.md` | `src/MudBlazor/Icons/**` (const counts per class), `src/MudBlazor/Colors/Colors.cs` |
+
+## v9.12.0 → v9.14.0 changes worth knowing
+
+- Breaking (v9.13.0): `MudCarousel.AutoCycle` now defaults to `false` (no longer
+  rotates automatically by default); `MudDataGrid` keeps `ServerData` row order
+  when there is no pager (sort in `ServerData` via `OrderBySortDefinitions(state)`);
+  `MudTooltip.ShowOnFocus` now opens on keyboard-visible focus only (not pointer
+  clicks, taps, or `FocusAsync()`).
+- New components (in `api/NavigationBar.md`, v9.14.0): `MudNavigationBar` and
+  `MudNavigationBarItem` (plus `NavigationBarBadgeParameters`, non-component).
+- New parameters (in `api/`):
+  - `MudTable`: `RowHref`, `RowTarget` (row-level links).
+  - `MudTreeView`: `Virtualize`, `OverscanCount`, `ItemSize`, `MaxItemCount`
+    (virtualization when `Height`/`MaxHeight` and `Items`+`ItemTemplate` are used).
+  - `MudDataGrid`: `Column.Order`, `Column.OrderChanged`, `ColumnOrderChanged`
+    (bindable column order; `HierarchyColumn` stays pinned).
+  - `MudDrawer`: `OnBreakpointChanged`.
+  - `MudFileUpload`: `Folder`, `OnFolderFilesChanged` (with `MudFileWithFolderPath`
+    helper type).
+  - `MudBreadcrumbs`: `AriaLabel`.
+  - `MudVirtualize`: `ItemComparer` (.NET 11+); `MudNavLink`: `RelativeToCurrentUri`
+    (.NET 11+).
+- Default/doc fixes (in `api/`): `MudCarousel.AutoCycleTime` doc text updated to
+  5 seconds; `MudDataGrid.EditMode` default `null`; `MudTableBase.Outlined`
+  default `false`; `MudProgressLinear.Size` doc text `Small`;
+  `MudStepper.Ripple` doc text `true`; `MudDialog.Options` layered property-by-property
+  over `ShowAsync` options.
+- Charts & non-parameter additions: `net11.0` target framework added alongside
+  `net8.0;net9.0;net10.0`; `XAxisLabelInterval`, `YAxisTicks = 0` round steps,
+  `ShowToolTipsOnTouch`, `{{Y_AXIS_VALUE}}` tooltip placeholder, and theme-colored
+  gridlines; `MudDataGrid` exposes filter operator lookup by data type.
+- Services/breakpoints: `AddMudServices`, `IDialogService`, `DialogOptions`,
+  `IBrowserViewportService`, `MudGlobal`, and `_variables.scss` breakpoints
+  (0/600/960/1280/1920/2560) re-checked in source, unchanged. Extraction counts:
+  157 `Mud*` entries (`156` components + `MudFileWithFolderPath`), 87 enums,
+  84 folders.
 
 ## v9.11.0 → v9.12.0 changes worth knowing
 

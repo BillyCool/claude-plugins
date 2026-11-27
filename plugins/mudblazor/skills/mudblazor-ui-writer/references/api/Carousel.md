@@ -12,8 +12,8 @@ Carousels cycle through a set of slides or images, transitioning automatically o
 | `BulletsPosition` | `Position` | `Position.Bottom` | The location of the bullets when `ShowBullets` is `true`. Defaults to `Bottom`. |
 | `ArrowsColor` | `Color?` | `null` | The color of arrows when `ShowArrows` is `true`. Defaults to `null`. When `null`, `Inherit` is used. |
 | `BulletsColor` | `Color?` | `null` | The color of bullets when `ShowBullets` is `true`. Defaults to `null`. When `null` the `Color` property is used. |
-| `AutoCycle` | `bool` | `true` | Automatically cycles items based on `AutoCycleTime`. Defaults to `false`. When `true`, the `MudCarouselItem` items will be rotated after the delay specified in `AutoCycleTime`. |
-| `AutoCycleTime` | `TimeSpan` | `TimeSpan.FromSeconds(5)` | The delay before displaying the next `MudCarouselItem` when `AutoCycle` is `true`. Defaults to `Zero`. |
+| `AutoCycle` | `bool` | `false` | Automatically cycles items based on `AutoCycleTime`. Defaults to `false`. When `true`, the `MudCarouselItem` items will be rotated after the delay specified in `AutoCycleTime`. Content that moves on its own needs a way to pause or stop it (WCAG 2.2.2), so provide one when enabling this. |
+| `AutoCycleTime` | `TimeSpan` | `TimeSpan.FromSeconds(5)` | The delay before displaying the next `MudCarouselItem` when `AutoCycle` is `true`. Defaults to 5 seconds. |
 | `NavigationButtonsClass` | `string?` | `null` | The custom CSS classes for the "Next" and "Previous" icons when `ShowArrows` is `true`. Defaults to `null`. Separate each CSS class with spaces. |
 | `BulletsClass` | `string?` | `null` | The custom CSS classes for bullets when `ShowBullets` is `true`. Defaults to `null`. Separate each CSS class with spaces. |
 | `PreviousIcon` | `string` | `Icons.Material.Filled.NavigateBefore` | The "Previous" button icon when `ShowBullets` is `true` and no `PreviousButtonTemplate` is set. Defaults to `NavigateBefore`. |

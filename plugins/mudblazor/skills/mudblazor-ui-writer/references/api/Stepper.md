@@ -56,7 +56,7 @@ Guides users through a series of steps to complete a transaction, such as forms 
 | `Vertical` | `bool` | – | Renders steps vertically. |
 | `StepClass` | `string?` | `null` | The CSS classes applied to all steps. Defaults to `null`. Multiple classes must be separated by spaces. |
 | `CenterLabels` | `bool` | `false` | Centers the labels for each step below the circle. Defaults to `false`. Only applies when `Vertical` is `false`. |
-| `Ripple` | `bool` | `true` | Displays a ripple effect when a step is clicked. Defaults to `false`. Only applies when `NonLinear` is `true`. |
+| `Ripple` | `bool` | `true` | Displays a ripple effect when a step is clicked. Defaults to `true`. Only applies when `NonLinear` is `true`. |
 | `ShowSkip` | `bool` | `false` | Displays if a step has been skipped in the label. Defaults to `false`. |
 | `ScrollableNavigation` | `bool` | `true` | Shows a scroll bar for steps if needed. Defaults to `true`. |
 | `OnPreviewInteraction` | `Func<StepperInteractionEventArgs, Task>?` | – | Occurs when the user attempts to go to a step. Use this function to customize when the user can navigate to a step, such as when a form has been properly completed. The attempted navigation can be prevented by setting `Cancel` to `true`. |

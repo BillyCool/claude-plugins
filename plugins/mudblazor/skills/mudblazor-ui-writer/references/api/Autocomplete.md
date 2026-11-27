@@ -15,7 +15,7 @@ A text input for searching and selecting from a list of options. Unlike `MudSele
 | `TransformOrigin` | `Origin` | `Origin.TopLeft` | The transform origin point for the popover. Defaults to `TopLeft`. |
 | `Dense` | `bool` | `false` | Uses compact padding. Defaults to `false`. |
 | `OpenIcon` | `string` | `Icons.Material.Filled.ArrowDropDown` | The "open" Autocomplete icon. Defaults to `ArrowDropDown`. |
-| `CloseIcon` | `string` | `Icons.Material.Filled.ArrowDropUp` | The "close" Autocomplete icon. Defaults to `ArrowDropDown`. |
+| `CloseIcon` | `string` | `Icons.Material.Filled.ArrowDropUp` | The "close" Autocomplete icon. Defaults to `ArrowDropUp`. |
 | `MaxHeight` | `int` | `300` | The maximum height, in pixels, of the Autocomplete when it is open. Defaults to `300`. |
 | `ToStringFunc` | `Func<T?, string?>?` | `the `ToString()` method of items` | The function used to get the display text for each item. Defaults to the `ToString()` method of items. |
 | `ShowProgressIndicator` | `bool` | `false` | Shows the progress indicator during searches. Defaults to `false`. The progress indicator uses the color specified in the `ProgressIndicatorColor` property. |

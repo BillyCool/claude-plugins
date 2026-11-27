@@ -23,7 +23,7 @@ A line-shaped indicator of progress for an ongoing operation.
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `Color` | `Color` | `Color.Default` | The color of this component. Defaults to `Default`. |
-| `Size` | `Size` | `Size.Small` | The size of this component. Defaults to `Medium`. |
+| `Size` | `Size` | `Size.Small` | The size of this component. Defaults to `Small`. |
 | `Indeterminate` | `bool` | `false` | Displays a constant animation without any value. Defaults to `false`. When `true`, the `Value` will be ignored. |
 | `Buffer` | `bool` | `false` | Displays an additional value ahead of `Value`. Defaults to `false`. When `true`, the value of `BufferValue` is displayed. |
 | `Rounded` | `bool` | `false` | Displays a rounded border. Defaults to `false`. When `true`, the CSS `border-radius` is set to the theme's default value. |

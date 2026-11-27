@@ -20,6 +20,7 @@ Breadcrumbs show a navigation trail of links marking the user's current location
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
+| `AriaLabel` | `string?` | `null`, which uses the localized `Breadcrumb` label` | The accessible name of the breadcrumb navigation landmark. Defaults to `null`, which uses the localized `Breadcrumb` label. Use distinct labels when displaying multiple breadcrumb trails. |
 | `Items` | `IReadOnlyList<BreadcrumbItem>?` | – | The list of items to display. |
 | `Separator` | `string` | `"/"` | The separator shown between items. Defaults to `/`. Will not be shown if `SeparatorTemplate` is set. |
 | `SeparatorTemplate` | `RenderFragment?` | – | The content shown between items. |

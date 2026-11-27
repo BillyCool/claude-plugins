@@ -10,7 +10,7 @@ Accordion-style collapsible panel within a `MudExpansionPanels` group that expan
 |---|---|---|---|
 | `MaxHeight` | `int?` | `null` | The maximum allowed height, in pixels. Defaults to `null`. When `null`, the CSS default is used for maximum height. |
 | `HeaderClass` | `string?` | – | User class names, separated by space. |
-| `TitleContent` | `RenderFragment?` | `null` | The content within the title area. Defaults to `null`. When set, overrides the `Text` property. |
+| `TitleContent` | `RenderFragment?` | `null` | The content within the title area. Defaults to `null`. When set, overrides the `Text` property. The header is exposed as a button, so this content becomes its accessible name. Put interactive controls in the panel content rather than here, since a control inside a button is not reliably reachable by assistive technology. |
 | `Text` | `string?` | `null` | The text displayed in this panel, if `TitleContent` is not set. Defaults to `null`. |
 | `HideIcon` | `bool` | `false` | Hides the expand icon. Defaults to `false`. |
 | `Icon` | `string` | `Icons.Material.Filled.ExpandMore` | The icon for expanding this panel. Defaults to `ExpandMore`. |

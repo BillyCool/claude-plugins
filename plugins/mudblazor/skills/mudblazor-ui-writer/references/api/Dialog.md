@@ -9,7 +9,7 @@ Displays an overlay that prompts users to confirm an action or provide additiona
 | `TitleContent` | `RenderFragment?` | – | The custom content for this dialog's title. When `null`, the `Title` will be used. |
 | `DialogContent` | `RenderFragment?` | – | The main content for this dialog. |
 | `DialogActions` | `RenderFragment?` | – | The custom actions for this dialog. |
-| `Options` | `DialogOptions?` | – | The default options for this dialog. These options are used if none are provided during the `ShowAsync` method. This is typically used for inline dialogs. |
+| `Options` | `DialogOptions?` | – | The default options for this dialog. These options are the dialog's defaults. Options passed when it is shown, through `ShowAsync` or `IDialogService`, are layered over them one property at a time, so a property left unset there falls back to the value here. |
 | `OnBackdropClick` | `EventCallback<MouseEventArgs>` | – | Occurs when the area outside the dialog has been clicked if `BackdropClick` is `true`. When set, this event will be called instead of the default backdrop click behavior of closing the dialog. |
 | `OnKeyDown` | `EventCallback<KeyboardEventArgs>` | – | Occurs when a key has been pressed down. |
 | `OnKeyUp` | `EventCallback<KeyboardEventArgs>` | – | Occurs when a pressed key has been released. |

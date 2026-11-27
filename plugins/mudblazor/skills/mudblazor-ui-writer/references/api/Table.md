@@ -23,6 +23,8 @@ A sortable, filterable table with multiselection, pagination, responsive layout,
 | `OnRowMouseLeave` | `EventCallback<TableRowHoverEventArgs<T>>` | – | Occurs when the pointer is no longer hovering over a row. |
 | `RowClassFunc` | `Func<T, int, string>?` | – | The function which returns CSS classes for a row. The current item and row index are provided to the function. Multiple classes must be separated by spaces. |
 | `RowStyleFunc` | `Func<T, int, string>?` | – | The function which returns CSS styles for a row. The current item and row index are provided to the function. |
+| `RowHref` | `Func<T, string?>?` | `null` | The function which returns the URL a row links to. Defaults to `null`. When the function returns a URL, the first cell of the row renders a link that covers the whole row, so the browser handles navigation, opening in a new tab (Ctrl/Cmd+click or middle click) and copying the link. The link is named after the first cell's content. Return `null` to keep a row unlinked. `OnRowClick` is still raised when a linked row is clicked. Use `RowTarget` to control where the URL is opened. No link is rendered for disabled rows, the row being edited, or when a row click already edits or selects the row (`RowEditingTemplate` with `RowClick`, or `MultiSelection` with `SelectOnRowClick`). |
+| `RowTarget` | `string?` | `null`, which opens the URL in the current tab` | The target to open row URLs in when `RowHref` is set. Defaults to `null`, which opens the URL in the current tab. `_blank` adds `rel="noopener"`. |
 | `SelectedItemChanged` | `EventCallback<T>` | – | The currently selected item when `MultiSelection` is `false`. When the selected item changes, the `SelectedItemChanged` event occurs. When `MultiSelection` is `true`, use the `SelectedItems` property. |
 | `SelectedItemsChanged` | `EventCallback<HashSet<T>>` | – | The comparer used to determine selected items. Occurs when `MultiSelection` is `true`, otherwise `SelectedItemChanged` occurs. |
 | `TableClass` | `string?` | – | Defines how rows are grouped together. Groups can be defined in multiple levels. |
@@ -45,7 +47,7 @@ Base class for `MudTable{T}` holding the type-independent table members such as 
 | `IsEditRowSwitchingBlocked` | `bool` | `false` | Forces a row being edited to be saved or canceled before a new row can be selected. Defaults to `false`. When `false`, a new row can be edited even if the previous one has not been saved or canceled. |
 | `Elevation` | `int` | `1` | The size of the drop shadow. Defaults to `1`. A higher number creates a heavier drop shadow. Use a value of `0` for no shadow. |
 | `Square` | `bool` | `false` | Uses square corners for the table. Defaults to `false`. |
-| `Outlined` | `bool` | `true` | Shows borders around the table. Defaults to `true`. |
+| `Outlined` | `bool` | `false` | Shows borders around the table. Defaults to `false`. |
 | `Bordered` | `bool` | – | Shows left and right borders for each table cell. |
 | `Dense` | `bool` | `false` | Uses compact padding for all rows. Defaults to `false`. |
 | `CellClass` | `string?` | – | The CSS classes applied to all cells of the table. Multiple classes must be separated by spaces. |
@@ -57,7 +59,7 @@ Base class for `MudTable{T}` holding the type-independent table members such as 
 | `Height` | `string?` | `null` | The fixed height of this table, as a CSS Value. Defaults to `null`. Accepts values such as `50%` or `500px`. When `null`, the table will try to grow to fit its content. When set, `FixedHeader` and `FixedFooter` can be enabled. |
 | `SortLabel` | `string?` | `null` | The sort label shown when this table is in small-device mode and is sorting by a column. Defaults to `null`. |
 | `AllowUnsorted` | `bool` | `true` | Allows a sort direction of `None` in addition to `Ascending` and `Descending`. Defaults to `true`. When `false`, the sort mode will only toggle between `Ascending` and `Descending`. |
-| `RowsPerPageChanged` | `EventCallback<int>` | `null` | The maximum rows to display per page. Defaults to `null`. When set, rows beyond this number will overflow into separate pages. Requires a `MudTablePager` in the `PagerContent`. |
+| `RowsPerPageChanged` | `EventCallback<int>` | `10` before pager initialization` | The maximum rows to display per page. Defaults to `10` before pager initialization. If no page size has been set, `MudTablePager` initializes it from the first `PageSizeOptions` entry, or `0` when the list is empty. When set, rows beyond this number will overflow into separate pages. Requires a `MudTablePager` in the `PagerContent`. |
 | `CurrentPageChanged` | `EventCallback<int>` | `0` (the first page)` | The index of the current page. Defaults to `0` (the first page). Requires a `MudTablePager` in the `PagerContent`. |
 | `MultiSelection` | `bool` | `false` | Allows multiple rows to be selected with checkboxes. Defaults to `false`. |
 | `SelectionChangeable` | `bool` | `true` | Disables the selection of rows but keep showing the selected rows. Defaults to `true`. Requires `MultiSelection` to be `true` and `Editable` to be `false`. |

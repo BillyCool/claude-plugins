@@ -1,11 +1,13 @@
 # Redirect resources (`$redirect=` / `$redirect-rule=`)
 
-Confirmed against uBO 1.74.0 by listing every file in
-`src/web_accessible_resources/` directly (50 real resources; `README.txt`
-excluded). These are actual bundled files uBO can substitute for a blocked
-request — used with the network-filter options `$redirect=<token>` (implies a
-block) or `$redirect-rule=<token>` (redirect without blocking; the request must
-already be blocked by another filter).
+Confirmed against uBO 1.77.2 by checking `src/js/redirect-resources.js` (51
+registered redirect resources) and `src/web_accessible_resources/` (54 real
+files; `README.txt` excluded). These are actual bundled files uBO can substitute
+for a blocked request — used with the network-filter options `$redirect=<token>`
+(implies a block) or `$redirect-rule=<token>` (redirect without blocking; the
+request must already be blocked by another filter). Some resources marked
+**[trusted]** (`requiresTrust: true`) are only allowed from trusted sources
+(such as My filters).
 
 ```
 ||ads.example.com/banner.js^$script,redirect=noop.js
@@ -51,11 +53,13 @@ enough of its API surface that dependent page code doesn't throw:
 `google-analytics_ga.js`, `google-analytics_analytics.js`,
 `google-analytics_cx_api.js`, `google-analytics_inpage_linkid.js`,
 `googletagmanager_gtm.js`, `googletagservices_gpt.js`,
-`googlesyndication_adsbygoogle.js`, `google-ima.js`, `google-ima-dai.js`,
+`googlesyndication_adsbygoogle.js`, `google-ima.js`, `google-ima-dai.js` (**[trusted]**),
 `doubleclick_instream_ad_status.js`,
-`amazon_ads.js`, `amazon_apstag.js`, `adthrive_abd.js`, `nitropay_ads.js`,
-`prebid-ads.js`, `outbrain-widget.js`, `scorecardresearch_beacon.js`,
-`chartbeat.js`, `piano-analytics.js`, `sensors-analytics.js`, `hd-main.js`.
+`amazon_ads.js`, `amazon_apstag.js`, `adthrive_abd.js`, `freestar_pubfig.js`,
+`nitropay_ads.js`, `optimizely.js`, `prebid-ads.js`, `outbrain-widget.js`,
+`scorecardresearch_beacon.js`, `chartbeat.js`, `piano-analytics.js`,
+`sensors-analytics.js`, `hd-main.js`, `fundingchoices-reject.js`,
+`transcend-reject.js`.
 
 ## Internal / debugging (not typically hand-written)
 

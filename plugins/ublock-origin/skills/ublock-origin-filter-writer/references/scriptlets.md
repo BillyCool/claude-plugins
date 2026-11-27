@@ -37,7 +37,7 @@ when a rule needs *My filters* specifically.
 | `trusted-set-constant` | `trusted-set` | **[trusted]** | Same as `set-constant` but accepts **arbitrary** JSON as `value`, not just the safe-value list |
 | `set-attr` | | | `selector, attr, value` — sets an attribute on matching elements on load + on DOM mutation. `value` supports `''`, `true`, `false`, an integer 0–32767, or `[other]` to copy another attribute's value |
 | `trusted-set-attr` | | **[trusted]** | Same as `set-attr` but `value` is unrestricted |
-| `remove-attr` | `ra` | | `attribute[, selector[, behavior]]` — `attribute` may be space-separated names; `behavior` tokens: `asap` (remove ASAP instead of async), `stay` (keep re-removing on mutation) |
+| `remove-attr` | `ra` | | `attribute[, selector[, behavior[, quitAfter, sec]]]` — `attribute` may be `\|`-separated names; `behavior` tokens: `asap` (remove ASAP instead of async), `stay` (keep re-removing on mutation); `quitAfter, sec` stops observing after `sec` seconds (takes precedence over `stay`) |
 | `remove-class` | `rc` | | Same shape as `remove-attr`, for class names |
 | `freeze-element-property` | | | `property[, selector[, pattern]]` — conditionally block **assignment** to an element property; `pattern` prefixed with `!` inverts the match |
 | `prevent-innerHTML` | | | `[selector[, pattern]]` — specialization of `freeze-element-property` for `innerHTML` |
@@ -93,6 +93,7 @@ JSONPath — see below). Plain scriptlets can only **remove** matched paths;
 | `trusted-json-edit` | **[trusted]** | `jsonq[, matches, pattern]` | Same, but query can **assign** |
 | `edit-inbound-object` | | `propChain, argPos, jsonq` | Object passed **as an argument** to `propChain` — remove only |
 | `trusted-edit-inbound-object` | **[trusted]** | `propChain, argPos, jsonq` | Same, assign allowed |
+| `trusted-edit-inbound-element` | **[trusted]** | `propChain, argPos, selector, jsonq` | `Element` passed as an argument (or `this`) to `propChain` matching `selector` — assign allowed |
 | `edit-outbound-object` | | `propChain, jsonq` | Object **returned by** `propChain` — remove only |
 | `trusted-edit-outbound-object` | **[trusted]** | `propChain, jsonq` | Same, assign allowed |
 | `edit-this-object` | | `propChain, jsonq[, order]` | `this` object of a method — remove only. `order=after` edits post-call (default: pre-call) |
@@ -111,9 +112,9 @@ JSONPath — see below). Plain scriptlets can only **remove** matched paths;
 | `trusted-json-edit-fetch-response` | **[trusted]** | Same | Same, assign allowed |
 | `json-edit-fetch-request` | | `jsonq[, propsToMatch, value...]` | `fetch()` **request body** JSON — remove only |
 | `trusted-json-edit-fetch-request` | **[trusted]** | Same | Same, assign allowed — **this is how you rewrite an outgoing fetch JSON body** |
-| `jsonl-edit-xhr-response` | | `jsonq[, propsToMatch, value...]` | Each object in a JSONL (newline-delimited JSON) XHR response — remove only |
+| `jsonl-edit-xhr-response` | | `jsonq[, propsToMatch, value...][, jsonExtract, regex]` | Each object in a JSONL (newline-delimited JSON) XHR response — remove only. Optional `jsonExtract` regex extracts the JSON substring (capture group 1) from each line |
 | `trusted-jsonl-edit-xhr-response` | **[trusted]** | Same | Same, assign allowed |
-| `jsonl-edit-fetch-response` | | `jsonq[, propsToMatch, value...]` | Each object in a JSONL fetch response — remove only |
+| `jsonl-edit-fetch-response` | | `jsonq[, propsToMatch, value...][, jsonExtract, regex]` | Each object in a JSONL fetch response — remove only. Optional `jsonExtract` regex extracts the JSON substring (capture group 1) from each line |
 | `trusted-jsonl-edit-fetch-response` | **[trusted]** | Same | Same, assign allowed |
 
 `propsToMatch` (where present) narrows which `xhr.open()`/`fetch()` calls this
@@ -151,6 +152,7 @@ per filter expression.
 ```
 Advanced assignment forms (per source comment, "to be documented" upstream —
 confirm exact shape before relying on them in a critical rule):
+- `+=` — merge an object's properties into a target object, or push/spread onto a target array
 - `=repl(...)` — regex replace, shape like `{"regex":"...","flags":"i","replacement":"..."}`
 - `=call(...)` — call a function, shape like `["${obj}","setAttribute","${key}"]`
 
@@ -207,6 +209,7 @@ they're strictly more capable since they also support assignment.)*
 | Scriptlet | Parameters |
 |---|---|
 | `xml-prune` | `[selectorOrXpath[, urlPattern]]` — remove matching elements from an XML response |
+| `mpegdash-prune` | `selector[, propsToMatch]` — set `duration="PT0S"` on matching elements (CSS selector or `xpath:`) in MPEG-DASH MPD XML XHR responses and recalculate `Period/@start` and `MPD/@mediaPresentationDuration` |
 | `m3u-prune` | `[pattern[, urlPattern]]` — remove matching segments from an M3U8 playlist response |
 
 ## Navigation / windows / dialogs

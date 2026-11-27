@@ -112,7 +112,7 @@ on general knowledge.
 - `references/cosmetic-filters.md` — `##`, `#@#`, styling, scope, entity/regex hostnames
 - `references/procedural-cosmetic.md` — every procedural operator + action operators
 - `references/scriptlets.md` — **all 60+ scriptlets** confirmed from `src/js/resources/*.js`, incl. the `json-edit`/`trusted-json-edit-*` family (JSON request/response value editing via `jsonq`), cookie/storage, timers, network interception, navigation/dialogs, anti-fingerprinting. Trust requirements marked per-scriptlet.
-- `references/redirect-resources.md` — **all 49 `$redirect=` tokens** confirmed from `src/web_accessible_resources/`
+- `references/redirect-resources.md` — **all 51 `$redirect=` tokens** confirmed from `src/js/redirect-resources.js` / `src/web_accessible_resources/`
 - `references/html-filtering-firefox.md` — `##^`, `##^responseheader()` (Firefox-only), allowed headers
 - `references/preparser-directives.md` — `!#if`/`!#else`/`!#endif` conditions, `!#include`, comments
 - `references/selector-strategy.md` — stable-selector heuristics and anti-patterns

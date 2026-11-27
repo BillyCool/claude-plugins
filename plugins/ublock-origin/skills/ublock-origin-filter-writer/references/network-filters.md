@@ -54,9 +54,10 @@ Canonical shape for "block a host": `||host^`. For a specific path/file:
 - `important` — overrides any exception (`@@`) filter. Use sparingly.
 - `badfilter` — appended to an existing filter's exact text to disable it.
 - `redirect=` / `redirect-rule=` — redirect the request to a bundled neutered
-  resource (see `scriptlets.md` for resource names). `redirect` implies a block;
-  `redirect-rule` only redirects requests already blocked by another filter.
-  Optional priority: `$redirect=noopjs:5`.
+  resource (see `redirect-resources.md` for resource names). `redirect` implies a
+  block; `redirect-rule` only redirects requests already blocked by another
+  filter. Optional priority: `$redirect=noopjs:5`. Some surrogate tokens (e.g.
+  `google-ima-dai.js`) require a trusted source.
 - `removeparam=` (alias `queryprune`) — strip query parameters; `/regex/`
   supported; bare `$removeparam` strips all. Negate with `~`.
 - `csp=` — inject a Content-Security-Policy directive (e.g.

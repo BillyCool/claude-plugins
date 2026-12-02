@@ -1,8 +1,10 @@
 # claude-plugins
 
-My personal collection of [Claude Code](https://code.claude.com) plugins and [Agent Skills](https://agentskills.io/specification), published as a plugin marketplace. Use whatever is useful to you.
+My personal collection of [Claude Code](https://code.claude.com) / Antigravity plugins and [Agent Skills](https://agentskills.io/specification), published as a plugin marketplace. Use whatever is useful to you.
 
 ## Install
+
+### Claude Code
 
 Add the marketplace, then install any plugin from it:
 
@@ -14,6 +16,20 @@ claude plugin install <plugin>@billycool
 For example, `claude plugin install mudblazor@billycool`. Inside a session, `/plugin` opens the same browser.
 
 Skills are namespaced by plugin, e.g. `mudblazor:mudblazor-ui-writer`, and still trigger automatically from their descriptions. Plugins omit `version`, so they track commits. Run `/plugin marketplace update billycool` (or enable auto-update for the marketplace) to pick up new ones.
+
+### Antigravity
+
+Each plugin includes `.antigravity-plugin/plugin.json` so Antigravity can load plugins directly from a local checkout. Clone the repo and register `plugins/` in `~/.gemini/config/plugins.json`:
+
+```json
+{
+  "entries": [
+    { "path": "~/source/repos/claude-plugins/plugins" }
+  ]
+}
+```
+
+New plugins and edits to existing skills are picked up automatically without copying files.
 
 ## Plugins
 
@@ -32,6 +48,7 @@ Skills are namespaced by plugin, e.g. `mudblazor:mudblazor-ui-writer`, and still
 .claude-plugin/marketplace.json     # marketplace "billycool"
 plugins/<plugin>/
 ├── .claude-plugin/plugin.json
+├── .antigravity-plugin/plugin.json # Antigravity manifest
 └── skills/<skill-name>/
     ├── SKILL.md
     ├── references/                 # on-demand knowledge files

@@ -1,0 +1,6 @@
+﻿{
+    "name":  "mudblazor",
+    "displayName":  "MudBlazor",
+    "version":  "1.0.0",
+    "description":  "MudBlazor UI skill backed by an offline, source-verified copy of the docs, plus a maintainer skill that syncs it with new releases."
+}

@@ -1,0 +1,6 @@
+﻿{
+    "name":  "spectre-console",
+    "displayName":  "Spectre.Console",
+    "version":  "1.0.0",
+    "description":  "Spectre.Console / Spectre.Console.Cli skill backed by an offline, source-verified copy of the API and docs, plus a maintainer skill that syncs it with new releases."
+}

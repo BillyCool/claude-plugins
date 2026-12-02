@@ -1,0 +1,6 @@
+﻿{
+    "name":  "violentmonkey",
+    "displayName":  "Violentmonkey",
+    "version":  "1.0.0",
+    "description":  "Writes correct, minimal Violentmonkey userscripts using the real GM_/GM.* API and official @violentmonkey/* libraries."
+}

@@ -1,0 +1,6 @@
+﻿{
+    "name":  "redirector",
+    "displayName":  "Redirector",
+    "version":  "1.0.0",
+    "description":  "Writes correct Redirector (einaregilsson/Redirector) browser-extension rules, tested against a faithful port of the extension\u0027s matching engine, and exports an importable JSON file."
+}

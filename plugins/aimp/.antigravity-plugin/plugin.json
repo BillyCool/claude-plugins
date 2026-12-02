@@ -1,0 +1,6 @@
+﻿{
+    "name":  "aimp",
+    "displayName":  "AIMP",
+    "version":  "1.0.0",
+    "description":  "AIMP plugin development skill backed by an offline copy of the AIMP SDK, plus a maintainer skill that syncs it with new SDK drops."
+}

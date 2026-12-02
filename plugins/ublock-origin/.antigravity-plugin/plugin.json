@@ -1,0 +1,6 @@
+﻿{
+    "name":  "ublock-origin",
+    "displayName":  "uBlock Origin",
+    "version":  "1.0.0",
+    "description":  "uBlock Origin filter-writing skill plus a maintainer skill that syncs it with new uBO releases."
+}
